@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <title>Banco de pruebas aisladas · Módulos M1–M5 (BRUMA)</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <section class="card">
+      <div class="card-title-row">
+        <h1 class="card-title">Smoke tests aislados por módulo (M1–M5)</h1>
+        <a class="btn btn-sm" href="../index.html">← Volver al Dashboard</a>
+      </div>
+      <p class="muted">
+        Prueba cada módulo en un contenedor independiente consumiendo exclusivamente <span class="mono">data/registry_bundle.js</span>.
+        También puedes abrir cada uno aislado con <span class="mono">index.html?modulo=M1</span> … <span class="mono">M5</span>.
+      </p>
+      <div id="test-results" class="table-scroll"></div>
+    </section>
+    <div id="sandbox" class="stack"></div>
+  </div>
+
+  <script src="../data/registry_bundle.js"></script>
+  <script src="../js/registry_client.js"></script>
+  <script src="../js/solver.js"></script>
+  <script src="../js/m1_header.js"></script>
+  <script src="../js/m2_controls.js"></script>
+  <script src="../js/m3_simulation.js"></script>
+  <script src="../js/m4_atlas.js"></script>
+  <script src="../js/m5_compare.js"></script>
+  <script>
+    (function () {
+      const results = [];
+      const assert = (name, ok, detail) => results.push({ name, ok: !!ok, detail: detail || "" });
+      const sandbox = document.getElementById("sandbox");
+      const noop = {
+        onToggleTheme() {}, onChangeView() {}, onLoadVerification() {},
+        onSelectScenario() {}, onResetParams() {}, onParamChange() {},
+        onSimOptsChange() {}, onM3ModeChange() {}, onSelectLamina() {},
+        onCompareChange() {},
+      };
+
+      try {
+        const Reg = window.BRUMA.Registry;
+        const Solver = window.BRUMA.Solver;
+        const v0 = Reg.getModel("v0");
+        const p0 = Reg.getDefaultParams(v0);
+        assert("Registro cargado", Reg.listModels().length >= 4, `${Reg.listModels().length} versiones`);
+
+        const sim0 = Solver.simulateHybrid(v0, p0, { dt: 0.1, tolEv: 1e-7, tf: 3600 });
+        assert("Solver v0 (ciclos/día ≈ 166.9)", sim0.ok && Math.abs(sim0.metrics.cyclesPerDay - 166.9) < 2.0,
+          `ciclos/día=${sim0.metrics.cyclesPerDay.toFixed(2)}, H_max=${(sim0.metrics.hMax*100).toFixed(2)}%`);
+
+        const state = {
+          theme: "light", view: "ALL", activeModelId: "v0", activeScenarioId: "piloto_nominal",
+          params: p0, simOpts: { dt: 0.2, tolEv: 1e-7, tf: 3600 }, m3Mode: "phase",
+          selectedLaminaId: "L-02", compareA: "v0", compareB: "v1",
+          verification: { passed: 15, total: 15, failed: 0, incomplete: 0 }, lastSim: sim0,
+        };
+
+        const div = (id) => { const d = document.createElement("div"); d.id = id; sandbox.appendChild(d); return d; };
+
+        const d1 = div("t-m1");
+        window.BRUMA.M1.render(d1, state, noop);
+        assert("M1 render + insignia Verificado ×2", d1.textContent.includes("Verificado ×2 (15/15)"), "OK");
+
+        const d2 = div("t-m2");
+        window.BRUMA.M2.render(d2, state, noop);
+        const nSliders = d2.querySelectorAll('input[type="range"]').length;
+        const expectedVisible = Object.values(v0.parametros).filter((s) => s.visible_ui !== false).length;
+        assert("M2 sliders === parámetros visibles", nSliders === expectedVisible, `${nSliders} sliders`);
+
+        const d3 = div("t-m3");
+        window.BRUMA.M3.render(d3, state, noop);
+        assert("M3 canvas + KPIs sin NaN", d3.querySelectorAll("canvas").length === 2 && !d3.textContent.includes("NaN"), "2 canvas");
+
+        const d4 = div("t-m4");
+        window.BRUMA.M4.render(d4, state, noop);
+        assert("M4 Atlas codim-1/2 + 5 láminas", d4.querySelectorAll("canvas").length === 2 && d4.querySelectorAll(".lamina-card").length === 5, "5 IDs");
+
+        const d5 = div("t-m5");
+        window.BRUMA.M5.render(d5, state, noop);
+        assert("M5 selector A/B + diff + cambios", d5.querySelectorAll("select option").length >= 8 && d5.textContent.includes("DIFERENTE"), "OK");
+
+        // Caso no ejecutable (lit_kong_2025)
+        const d5b = div("t-m5-lit");
+        window.BRUMA.M5.render(d5b, Object.assign({}, state, { compareB: "lit_kong_2025" }), noop);
+        assert("M5 maneja lit_kong_2025 no ejecutable", d5b.textContent.includes("No puede superponerse"), "Aviso visible");
+      } catch (err) {
+        assert("Excepción no controlada", false, err.message);
+      }
+
+      const passed = results.filter((r) => r.ok).length;
+      document.getElementById("test-results").innerHTML = `
+        <p><strong>Resultado: ${passed}/${results.length} pruebas pasadas</strong></p>
+        <table class="data-table">
+          <thead><tr><th>Prueba</th><th>Estado</th><th>Detalle</th></tr></thead>
+          <tbody>
+            ${results.map((r) => `<tr><td>${r.name}</td><td><span class="badge ${r.ok ? "badge-verified" : "badge-pending"}">${r.ok ? "PASS" : "FAIL"}</span></td><td class="mono">${r.detail}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    })();
+  </script>
+</body>
+</html>

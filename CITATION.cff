@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "BRUMA: Balance y Regulación de Umbrales, Microclima y Arrastre en cámara piloto de Pleurotus spp."
+message: "Si utilizas este paquete, software o sus figuras del Atlas, por favor cita usando estos metadatos."
+type: software
+version: "1.0.0"
+date-released: "2026-12-20"
+license: "MIT"
+repository-code: "https://github.com/EDITAR-USUARIO/bruma-m1-m9"
+# doi: "10.5281/zenodo.XXXXXXX"  # Descomentar y reemplazar cuando se publique el Release en Zenodo
+authors:
+  - family-names: "López Sánchez"
+    given-names: "Sebastián"
+    affiliation: "SmartFungi Farm · Universidad del Magdalena (Santa Marta, Colombia)"
+  - family-names: "Taborda Giraldo"
+    given-names: "John"
+    affiliation: "Universidad del Magdalena (Santa Marta, Colombia)"
+keywords:
+  - "Pleurotus"
+  - "hybrid dynamical systems"
+  - "hysteresis relay"
+  - "fog evaporation"
+  - "ThingSpeak"
+  - "open science"

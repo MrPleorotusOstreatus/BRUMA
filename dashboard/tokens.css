@@ -1,0 +1,66 @@
+/* Design Tokens BRUMA (MS26_E15) — extraídos de la Guía de Identidad y Design System */
+:root {
+  color-scheme: light;
+  /* Paleta de marca (modo claro) */
+  --marca-primario: #1B4D5C;
+  --marca-primario-hover: #143A46;
+  --marca-secundario: #365F2E;
+  --marca-acento: #71B944;
+  --marca-acento-texto: #3D701D; /* WCAG AA sobre #FFFFFF/#F4F6F4 */
+  --neutro-claro: #F4F6F4;
+  --neutro-oscuro: #1E2220;
+
+  /* Superficies y tipografía */
+  --fondo-pagina: #F4F6F4;
+  --fondo-tarjeta: #FFFFFF;
+  --fondo-suave: #EBF0EC;
+  --fondo-canvas: #FFFFFF;
+  --borde: #D3DCD5;
+  --borde-fuerte: #B5C4B9;
+  --texto-principal: #1E2220;     /* 16.09:1 sobre #FFFFFF, 14.82:1 sobre #F4F6F4 */
+  --texto-secundario: #45504A;
+  --texto-sobre-primario: #FFFFFF;
+  --texto-sobre-acento: #1E2220;  /* 6.69:1 sobre #71B944 */
+
+  /* Semánticos del Atlas (deuteranopia-safe) */
+  --atlas-estable: #0082B4;
+  --atlas-inestable: #E6A300;
+  --atlas-bifurcacion: #5B2168;
+  --atlas-alerta: #C23B1E;
+  --grid-plot: rgba(30, 34, 32, 0.10);
+
+  /* Layout y tipografía */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 2px 10px rgba(27, 77, 92, 0.06);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --marca-primario: #7EC2D4;
+  --marca-primario-hover: #9AD2E1;
+  --marca-secundario: #8EC484;
+  --marca-acento: #71B944;
+  --marca-acento-texto: #71B944; /* 7.63:1 sobre #121514 */
+
+  --fondo-pagina: #121514;
+  --fondo-tarjeta: #1A1E1C;
+  --fondo-suave: #232926;
+  --fondo-canvas: #151917;
+  --borde: #2E3632;
+  --borde-fuerte: #414D47;
+  --texto-principal: #F4F6F4;     /* 16.91:1 sobre #121514 */
+  --texto-secundario: #B7C2BC;
+  --texto-sobre-primario: #121514;
+  --texto-sobre-acento: #1E2220;
+
+  --atlas-estable: #66C2FF;
+  --atlas-inestable: #F5C842;
+  --atlas-bifurcacion: #A464C4;
+  --atlas-alerta: #E8603C;
+  --grid-plot: rgba(244, 246, 244, 0.12);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
